@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>苏州道一号 143㎡生活方式变体方案</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --paper: #f0e6d2;
+      --paper-soft: #f7f1e6;
+      --ink: #1f1a14;
+      --muted: #73695e;
+      --line: rgba(31, 26, 20, .18);
+      --line-strong: rgba(31, 26, 20, .34);
+      --stone: #d9cdb9;
+      --wood: #8b6f55;
+      --accent: #a8845a;
+      --accent-dark: #5f4934;
+      --white: #fffaf1;
+      --shadow: 0 28px 90px rgba(31, 26, 20, .16);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(255, 250, 241, .45), transparent 28%),
+        linear-gradient(135deg, #d8ccb8 0%, #f0e6d2 42%, #cdbda4 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, a { font: inherit; }
+
+    .app {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 2vh 2vw;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 160vh);
+      aspect-ratio: 16 / 10;
+      max-height: 100vh;
+      overflow: hidden;
+      background: var(--paper-soft);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 5.2% 5.6% 5%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(5%) scale(.985);
+      transition: opacity .55s ease, transform .9s cubic-bezier(.18, .84, .18, 1);
+      overflow: hidden;
+      background: var(--paper-soft);
+    }
+
+    .slide.prev {
+      transform: translateX(-4%) scale(.985);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.dark {
+      background: var(--ink);
+      color: var(--paper-soft);
+    }
+
+    .slide.photo {
+      color: var(--white);
+      background: #1c1711;
+    }
+
+    .slide.photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20, 16, 12, .72) 0%, rgba(20, 16, 12, .3) 43%, rgba(20, 16, 12, .08) 100%);
+      z-index: 1;
+    }
+
+    .slide.photo > *:not(.bg-img) { position: relative; z-index: 2; }
+
+    .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      filter: saturate(.92) contrast(.98);
+    }
+
+    .chrome {
+      position: absolute;
+      top: 3.5%;
+      left: 5.6%;
+      right: 5.6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      font-size: clamp(10px, .78vw, 13px);
+      font-weight: 300;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: currentColor;
+      opacity: .62;
+      z-index: 10;
+    }
+
+    .chrome strong {
+      font-weight: 500;
+      letter-spacing: .12em;
+    }
+
+    .footer {
+      position: absolute;
+      left: 5.6%;
+      right: 5.6%;
+      bottom: 3.5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      font-size: clamp(10px, .78vw, 13px);
+      letter-spacing: .1em;
+      opacity: .56;
+      z-index: 10;
+    }
+
+    .footer .brand {
+      font-weight: 300;
+      letter-spacing: .14em;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .kicker {
+      font-size: clamp(11px, .82vw, 14px);
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 1.1rem;
+    }
+
+    .dark .kicker,
+    .photo .kicker {
+      color: #d6b88f;
+    }
+
+    .title-xl {
+      max-width: 10ch;
+      font-size: clamp(64px, 8.2vw, 142px);
+      line-height: .92;
+      font-weight: 200;
+      letter-spacing: -.07em;
+    }
+
+    .title-lg {
+      max-width: 12ch;
+      font-size: clamp(46px, 5.2vw, 92px);
+      line-height: .98;
+      font-weight: 200;
+      letter-spacing: -.055em;
+    }
+
+    .title-md {
+      max-width: 16ch;
+      font-size: clamp(32px, 3.5vw, 58px);
+      line-height: 1.04;
+      font-weight: 230;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      max-width: 36em;
+      margin-top: 1.4rem;
+      font-size: clamp(17px, 1.35vw, 25px);
+      line-height: 1.68;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .01em;
+    }
+
+    .dark .subtitle,
+    .photo .subtitle {
+      color: rgba(247, 241, 230, .72);
+    }
+
+    .small-copy {
+      font-size: clamp(13px, 1vw, 18px);
+      line-height: 1.72;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .dark .small-copy,
+    .photo .small-copy {
+      color: rgba(247, 241, 230, .7);
+    }
+
+    .num {
+      display: inline-block;
+      font-size: 1.72em;
+      line-height: .82;
+      font-weight: 160;
+      letter-spacing: -.055em;
+      color: var(--accent-dark);
+      vertical-align: -.06em;
+    }
+
+    .num.hero-num {
+      font-size: clamp(88px, 11vw, 180px);
+      line-height: .8;
+      letter-spacing: -.075em;
+      color: var(--accent-dark);
+    }
+
+    .dark .num,
+    .photo .num {
+      color: #d6b88f;
+    }
+
+    .rule {
+      height: 1px;
+      background: currentColor;
+      opacity: .18;
+      width: 100%;
+    }
+
+    .grid-two {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 5%;
+      align-items: center;
+      padding-top: 3%;
+      padding-bottom: 4%;
+    }
+
+    .grid-two.reverse {
+      grid-template-columns: 1.08fr .92fr;
+    }
+
+    .image-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--stone);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .r-16x10 { aspect-ratio: 16 / 10; }
+    .r-4x3 { aspect-ratio: 4 / 3; }
+    .r-1x1 { aspect-ratio: 1 / 1; }
+
+    .plan-frame {
+      background: rgba(255, 250, 241, .72);
+      border: 1px solid var(--line);
+      padding: 3%;
+    }
+
+    .plan-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.04);
+      mix-blend-mode: multiply;
+    }
+
+    .pin {
+      position: absolute;
+      width: clamp(86px, 8vw, 145px);
+      min-height: clamp(56px, 4.8vw, 82px);
+      padding: .65rem .75rem;
+      background: rgba(247, 241, 230, .9);
+      border-left: 2px solid var(--accent-dark);
+      color: var(--ink);
+      font-size: clamp(11px, .78vw, 14px);
+      line-height: 1.45;
+      box-shadow: 0 16px 42px rgba(31, 26, 20, .1);
+    }
+
+    .pin b {
+      display: block;
+      margin-bottom: .22rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.1%;
+      height: 43vh;
+      margin-top: 3.8%;
+    }
+
+    .variant-card {
+      display: grid;
+      grid-template-rows: 48% 1fr auto;
+      gap: 1.05rem;
+      padding: 1.05rem;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .44);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .45s ease, background .45s ease, border-color .45s ease;
+      cursor: pointer;
+    }
+
+    .variant-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 250, 241, .72);
+      border-color: var(--line-strong);
+    }
+
+    .variant-card .thumb {
+      overflow: hidden;
+      background: var(--stone);
+      min-height: 0;
+    }
+
+    .variant-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .variant-card h3 {
+      font-size: clamp(22px, 2vw, 36px);
+      line-height: 1.05;
+      font-weight: 260;
+      letter-spacing: -.035em;
+    }
+
+    .variant-card p {
+      margin-top: .7rem;
+      color: var(--muted);
+      font-size: clamp(12px, .92vw, 16px);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .pill {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem .85rem;
+      border: 1px solid var(--line-strong);
+      color: var(--accent-dark);
+      background: transparent;
+      text-decoration: none;
+      font-size: clamp(11px, .78vw, 14px);
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+    }
+
+    .pill:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .photo .pill,
+    .dark .pill {
+      color: var(--paper);
+      border-color: rgba(247, 241, 230, .36);
+    }
+
+    .photo .pill:hover,
+    .dark .pill:hover {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2%;
+      margin-top: 4%;
+    }
+
+    .metric {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 1rem;
+    }
+
+    .metric .metric-num {
+      font-size: clamp(45px, 5vw, 84px);
+      line-height: .86;
+      font-weight: 170;
+      letter-spacing: -.07em;
+      color: var(--accent-dark);
+    }
+
+    .metric .metric-label {
+      margin-top: .7rem;
+      color: var(--muted);
+      font-weight: 300;
+      font-size: clamp(12px, .9vw, 16px);
+      line-height: 1.45;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1.2rem;
+      align-items: start;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .feature .idx {
+      font-size: clamp(24px, 2.7vw, 45px);
+      font-weight: 170;
+      letter-spacing: -.06em;
+      color: var(--accent-dark);
+      line-height: .9;
+    }
+
+    .feature h3 {
+      font-size: clamp(17px, 1.25vw, 23px);
+      font-weight: 360;
+      letter-spacing: -.01em;
+      margin-bottom: .35rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: clamp(12px, .9vw, 16px);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+      height: 72%;
+    }
+
+    .collage .big {
+      grid-row: span 2;
+    }
+
+    .caption-block {
+      position: absolute;
+      left: 5.6%;
+      bottom: 12%;
+      max-width: 42%;
+      padding: 1.4rem 1.5rem;
+      background: rgba(31, 26, 20, .58);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+    }
+
+    .caption-block h2 {
+      font-size: clamp(36px, 4.2vw, 72px);
+      line-height: .98;
+      font-weight: 200;
+      letter-spacing: -.055em;
+    }
+
+    .caption-block p {
+      margin-top: 1rem;
+      line-height: 1.65;
+      font-size: clamp(13px, 1vw, 18px);
+      color: rgba(255, 250, 241, .76);
+      font-weight: 300;
+    }
+
+    .stage-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2%;
+      margin-top: 4%;
+    }
+
+    .life-stage {
+      min-height: 46vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .36);
+    }
+
+    .life-stage .n {
+      font-size: clamp(60px, 7vw, 120px);
+      line-height: .8;
+      font-weight: 160;
+      letter-spacing: -.07em;
+      color: var(--accent-dark);
+    }
+
+    .life-stage h3 {
+      font-size: clamp(22px, 1.8vw, 32px);
+      font-weight: 280;
+      letter-spacing: -.035em;
+    }
+
+    .life-stage p {
+      margin-top: .8rem;
+      font-size: clamp(12px, .94vw, 16px);
+      line-height: 1.6;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 4%;
+      border: 1px solid var(--line);
+    }
+
+    .compare article {
+      padding: 1.45rem;
+      min-height: 48vh;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .compare article:last-child {
+      border-right: 0;
+    }
+
+    .compare h3 {
+      font-size: clamp(25px, 2.4vw, 44px);
+      line-height: 1.02;
+      font-weight: 220;
+      letter-spacing: -.045em;
+    }
+
+    .compare .keywords {
+      margin-top: 1rem;
+      color: var(--accent-dark);
+      font-size: clamp(12px, .9vw, 16px);
+      letter-spacing: .06em;
+    }
+
+    .compare p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: clamp(12px, .9vw, 16px);
+      font-weight: 300;
+    }
+
+    .soft-nav {
+      position: absolute;
+      right: 5.6%;
+      bottom: 8.5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .7rem;
+      max-width: 48%;
+      z-index: 12;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 50%;
+      bottom: 1.65%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: .35rem;
+      padding: .38rem;
+      background: rgba(247, 241, 230, .76);
+      border: 1px solid rgba(31, 26, 20, .08);
+      backdrop-filter: blur(14px);
+      z-index: 30;
+    }
+
+    .bottom-nav button {
+      border: 0;
+      background: transparent;
+      color: rgba(31, 26, 20, .42);
+      padding: .45rem .52rem;
+      min-width: 2rem;
+      cursor: pointer;
+      font-size: clamp(10px, .72vw, 12px);
+      font-weight: 300;
+      letter-spacing: .04em;
+      transition: color .25s ease, background .25s ease;
+    }
+
+    .bottom-nav button:hover,
+    .bottom-nav button.active {
+      color: var(--paper);
+      background: var(--ink);
+    }
+
+    .side-actions {
+      position: absolute;
+      top: 50%;
+      right: 1.2%;
+      transform: translateY(-50%);
+      display: grid;
+      gap: .45rem;
+      z-index: 30;
+    }
+
+    .side-actions button {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(31, 26, 20, .18);
+      background: rgba(247, 241, 230, .42);
+      color: var(--ink);
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .side-actions button:hover {
+      transform: translateX(-3px);
+      background: var(--paper);
+    }
+
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .85s cubic-bezier(.16, .8, .2, 1);
+    }
+
+    .active [data-anim] {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: calc(var(--d, 0) * 90ms);
+    }
+
+    .active .image-frame[data-anim],
+    .active .plan-frame[data-anim] {
+      transform: translateY(0) scale(1);
+    }
+
+    .image-frame[data-anim],
+    .plan-frame[data-anim] {
+      transform: translateY(18px) scale(.985);
+    }
+
+    .active .metric[data-anim] .metric-num,
+    .active .life-stage[data-anim] .n {
+      animation: numberLift .9s cubic-bezier(.16, .8, .2, 1) both;
+      animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+    }
+
+    @keyframes numberLift {
+      from { transform: translateY(16px) scale(.94); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .stage { width: 100vw; }
+      .slide { padding: 7% 6% 9%; }
+      .grid-two, .grid-two.reverse { grid-template-columns: 1fr; align-content: center; gap: 3%; }
+      .cards, .stage-list, .metrics, .compare { grid-template-columns: 1fr; height: auto; }
+      .variant-card { grid-template-rows: 12rem auto auto; }
+      .soft-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="苏州道一号143㎡互动方案册">
+    <section class="stage" id="stage">
+      <article class="slide photo active" data-title="封面">
+        <img class="bg-img" src="images/living-room-a-wide.jpg" alt="143㎡客厅效果图" />
+        <div class="chrome"><span><strong>SUZHOU DAOYIHAO</strong> · 143 SQM</span><span>VOL.01</span></div>
+        <div style="height:100%;display:flex;flex-direction:column;justify-content:center;max-width:52%;">
+          <div class="kicker" data-anim style="--d:0">招商蛇口 · 苏州道一号</div>
+          <h1 class="title-xl" data-anim style="--d:1">143㎡<br>生活方式<br>变体方案</h1>
+          <p class="subtitle" data-anim style="--d:2">一套四房空间，三种家庭答案。以户型可变性为起点，把客户看不见的生活可能，变成案场可讲、可看、可进入的方案体验。</p>
+        </div>
+        <div class="footer"><span class="brand">BOLONI 苏州全案整装 · 空间方案共创</span><span>16:10 INTERACTIVE DECK</span></div>
+      </article>
+
+      <article class="slide" data-title="户型价值">
+        <div class="chrome"><span>ACT 01 · 户型底盘</span><span>02 / 18</span></div>
+        <div class="grid-two reverse">
+          <div>
+            <div class="kicker" data-anim style="--d:0">A TYPE THAT CAN BE REWRITTEN</div>
+            <h2 class="title-lg" data-anim style="--d:1">143㎡，不止是四房</h2>
+            <p class="subtitle" data-anim style="--d:2">它的价值，不在于多一个房间，而在于能容纳不同阶段的生活。</p>
+            <div class="metrics">
+              <div class="metric" data-anim style="--d:3"><div class="metric-num">143</div><div class="metric-label">㎡ 建面约数<br>主力改善面积段</div></div>
+              <div class="metric" data-anim style="--d:4"><div class="metric-num">4</div><div class="metric-label">房两卫<br>完整家庭框架</div></div>
+              <div class="metric" data-anim style="--d:5"><div class="metric-num">10.8</div><div class="metric-label">m 三联阳台<br>南向生活界面</div></div>
+              <div class="metric" data-anim style="--d:6"><div class="metric-num">14.4</div><div class="metric-label">m 南向面宽<br>通透与采光基础</div></div>
+            </div>
+          </div>
+          <div class="plan-frame image-frame r-16x10" data-anim style="--d:2">
+            <img src="images/floorplan-143-a.jpg" alt="143㎡户型平面图" />
+            <div class="pin" style="left:6%;top:9%"><b>玄关储物</b>归家杂物前置收纳</div>
+            <div class="pin" style="right:6%;top:10%"><b>三联阳台</b>公共区与卧室共享采光</div>
+            <div class="pin" style="left:9%;bottom:9%"><b>可变房间</b>保留变体可能</div>
+          </div>
+        </div>
+        <div class="footer"><span>户型总价值 · 先讲可变底盘</span><span>Boloni Strategy</span></div>
+      </article>
+
+      <article class="slide" data-title="方案总览">
+        <div class="chrome"><span>ACT 02 · 生活方式索引</span><span>03 / 18</span></div>
+        <div style="padding-top:4.5%;">
+          <div class="kicker" data-anim style="--d:0">THREE LIVING ANSWERS</div>
+          <h2 class="title-md" data-anim style="--d:1">同一套户型，可以住出三种生活</h2>
+          <p class="subtitle" data-anim style="--d:2">根据家庭成员、社交习惯与成长阶段，143㎡可以被重新组织。点击任一方案，进入对应章节。</p>
+          <div class="cards">
+            <a class="variant-card" data-goto="3" data-anim style="--d:3">
+              <div class="thumb"><img src="images/floorplan-143-a.jpg" alt="四房秩序版平面图" /></div>
+              <div><h3>四房秩序版</h3><p>完整四房，各归其位。给多成员家庭一个长期稳定的生活底盘。</p></div>
+              <span class="pill">进入方案 01</span>
+            </a>
+            <a class="variant-card" data-goto="7" data-anim style="--d:4">
+              <div class="thumb"><img src="images/living-room-a-wide.jpg" alt="宽厅社交版客厅图" /></div>
+              <div><h3>宽厅社交版</h3><p>把一个房间，交还给家庭公共生活。让客厅成为家的中心。</p></div>
+              <span class="pill">进入方案 02</span>
+            </a>
+            <a class="variant-card" data-goto="11" data-anim style="--d:5">
+              <div class="thumb"><img src="images/kids-room-a.jpg" alt="成长弹性版生活图" /></div>
+              <div><h3>成长弹性版</h3><p>空间不急着定义，今天是书房，明天是儿童房，再后来是兴趣房。</p></div>
+              <span class="pill">进入方案 03</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer"><span>方案总览 · Overview</span><span>点击卡片可跳转</span></div>
+      </article>
+
+      <article class="slide dark" data-title="四房秩序">
+        <div class="chrome"><span>SCENE 01 · ORDER</span><span>04 / 18</span></div>
+        <div style="height:100%;display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:center;">
+          <div>
+            <div class="kicker" data-anim style="--d:0">FOUR-BEDROOM ORDER</div>
+            <h2 class="title-lg" data-anim style="--d:1">四房秩序版</h2>
+            <p class="subtitle" data-anim style="--d:2">完整功能，是长期居住最稳定的底气。给每个家庭成员一个独立空间，也给家庭生活一个清晰秩序。</p>
+            <div class="soft-nav" style="position:static;justify-content:flex-start;max-width:none;margin-top:2rem" data-anim style="--d:3">
+              <button class="pill" data-goto="2">返回总览</button>
+              <button class="pill" data-goto="7">切换宽厅社交</button>
+            </div>
+          </div>
+          <div class="collage" data-anim style="--d:2">
+            <div class="image-frame big"><img src="images/storage-cabinet.jpg" alt="收纳柜体" /></div>
+            <div class="image-frame"><img src="images/entry-vestibule.jpg" alt="玄关" /></div>
+            <div class="image-frame"><img src="images/kids-room-a.jpg" alt="儿童房" /></div>
+          </div>
+        </div>
+        <div class="footer"><span>适合二孩家庭 / 三代同堂 / 书房刚需</span><span>01</span></div>
+      </article>
+
+      <article class="slide" data-title="四房平面">
+        <div class="chrome"><span>SCENE 01 · PLAN STRATEGY</span><span>05 / 18</span></div>
+        <div class="grid-two">
+          <div class="plan-frame image-frame r-16x10" data-anim style="--d:1">
+            <img src="images/floorplan-143-a.jpg" alt="四房秩序版平面策略" />
+            <div class="pin" style="left:7%;top:12%"><b>完整四房</b>家庭成员边界清晰</div>
+            <div class="pin" style="right:8%;top:14%"><b>客餐厅</b>保留公共生活轴线</div>
+            <div class="pin" style="left:11%;bottom:11%"><b>独立书房</b>办公、学习互不打扰</div>
+          </div>
+          <div>
+            <div class="kicker" data-anim style="--d:0">KEEP THE ROOMS, KEEP THE ORDER</div>
+            <h2 class="title-md" data-anim style="--d:1">完整四房，各归其位</h2>
+            <p class="subtitle" data-anim style="--d:2">标准版不是保守选择，而是对长期生活的完整安排。</p>
+            <div class="feature-list">
+              <div class="feature" data-anim style="--d:3"><div class="idx">01</div><div><h3>南向卧室</h3><p>保证主要家庭成员的采光与舒适度。</p></div></div>
+              <div class="feature" data-anim style="--d:4"><div class="idx">02</div><div><h3>北向房间</h3><p>可作为书房、老人房或临时客房。</p></div></div>
+              <div class="feature" data-anim style="--d:5"><div class="idx">03</div><div><h3>玄关储物</h3><p>把儿童用品、露营装备与归家杂物留在入口。</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>平面策略 · 四房完整性</span><span>返回总览 / 切换方案</span></div>
+      </article>
+
+      <article class="slide photo" data-title="四房效果">
+        <img class="bg-img" src="images/master-bedroom-a.jpg" alt="主卧效果图" />
+        <div class="chrome"><span>SCENE 01 · RENDER</span><span>06 / 18</span></div>
+        <div class="caption-block" data-anim style="--d:1">
+          <h2>独立，而不疏离</h2>
+          <p>四个房间解决边界，客餐厅继续承载共同生活。孩子有学习角，老人有安静休息区，父母保留主卧套系感。</p>
+        </div>
+        <div class="footer"><span>核心效果 · Master Bedroom / Family Order</span><span>四房秩序版</span></div>
+      </article>
+
+      <article class="slide" data-title="四房卖点">
+        <div class="chrome"><span>SCENE 01 · SALES TALK</span><span>07 / 18</span></div>
+        <div style="padding-top:5%;">
+          <div class="kicker" data-anim style="--d:0">WHY IT WORKS</div>
+          <h2 class="title-md" data-anim style="--d:1">适合长期生活的 <span class="num">4</span> 个理由</h2>
+          <div class="stage-list">
+            <div class="life-stage" data-anim style="--d:2"><div class="n">01</div><div><h3>功能完整</h3><p>四房两卫，满足多成员家庭长期自住。</p></div></div>
+            <div class="life-stage" data-anim style="--d:3"><div class="n">02</div><div><h3>边界清晰</h3><p>工作、休息、学习、会客互不打扰。</p></div></div>
+            <div class="life-stage" data-anim style="--d:4"><div class="n">03</div><div><h3>收纳前置</h3><p>玄关储物缓解家庭杂物压力。</p></div></div>
+          </div>
+        </div>
+        <div class="soft-nav"><button class="pill" data-goto="15">查看全景 / 模型</button><button class="pill" data-goto="2">返回总览</button><button class="pill" data-goto="7">下一个方案</button></div>
+        <div class="footer"><span>卖点讲解 · Sales Notes</span><span>四房秩序版</span></div>
+      </article>
+
+      <article class="slide dark" data-title="宽厅社交">
+        <div class="chrome"><span>SCENE 02 · SOCIAL LIVING</span><span>08 / 18</span></div>
+        <div class="grid-two">
+          <div>
+            <div class="kicker" data-anim style="--d:0">WIDE HALL SOCIAL</div>
+            <h2 class="title-lg" data-anim style="--d:1">宽厅社交版</h2>
+            <p class="subtitle" data-anim style="--d:2">把一个房间，变成全家的公共客厅。当家庭更重视陪伴、会客和松弛感，客厅就不只是客厅。</p>
+            <p class="subtitle" data-anim style="--d:3"><span class="num">10.8m</span> 三联阳台与公共区连成一条横向生活界面，空间感被完整释放。</p>
+          </div>
+          <div class="image-frame r-16x10" data-anim style="--d:2"><img src="images/living-room-a-wide.jpg" alt="宽厅社交版客厅" /></div>
+        </div>
+        <div class="footer"><span>适合年轻改善 / 会客 / 亲子陪伴 / 家庭影院</span><span>02</span></div>
+      </article>
+
+      <article class="slide" data-title="宽厅平面">
+        <div class="chrome"><span>SCENE 02 · PLAN STRATEGY</span><span>09 / 18</span></div>
+        <div class="grid-two reverse">
+          <div>
+            <div class="kicker" data-anim style="--d:0">FROM ROOM TO COMMON LIFE</div>
+            <h2 class="title-md" data-anim style="--d:1">从四房，到大宽厅</h2>
+            <p class="subtitle" data-anim style="--d:2">通过打开临近客厅的房间，让公共区成为家庭生活核心。这里可以是亲子游戏区、家庭影院、开放书房，也可以是一场朋友小聚的主场。</p>
+            <div class="feature-list">
+              <div class="feature" data-anim style="--d:3"><div class="idx">+</div><div><h3>释放可变房间</h3><p>把独立房间转化为客厅延展区。</p></div></div>
+              <div class="feature" data-anim style="--d:4"><div class="idx">+</div><div><h3>形成宽厅核心</h3><p>会客、观影、亲子互动在同一个公共场域发生。</p></div></div>
+            </div>
+          </div>
+          <div class="plan-frame image-frame r-16x10" data-anim style="--d:2">
+            <img src="images/floorplan-143-a.jpg" alt="宽厅社交版平面策略" />
+            <div class="pin" style="right:7%;bottom:12%"><b>打开房间</b>公共区尺度放大</div>
+            <div class="pin" style="left:8%;top:14%"><b>保留基础房间</b>满足睡眠与办公</div>
+          </div>
+        </div>
+        <div class="footer"><span>平面策略 · 公共区最大化</span><span>宽厅社交版</span></div>
+      </article>
+
+      <article class="slide photo" data-title="宽厅效果">
+        <img class="bg-img" src="images/living-room-a-sofa.jpg" alt="宽厅客厅效果图" />
+        <div class="chrome"><span>SCENE 02 · RENDER</span><span>10 / 18</span></div>
+        <div class="caption-block" data-anim style="--d:1">
+          <h2>客厅，成为这个家的中心</h2>
+          <p>更大的横向尺度，让日常陪伴和周末会客都变得从容。空间不再只服务电视，而是服务家庭关系。</p>
+        </div>
+        <div class="footer"><span>核心效果 · Wide Hall</span><span>宽厅社交版</span></div>
+      </article>
+
+      <article class="slide" data-title="宽厅场景">
+        <div class="chrome"><span>SCENE 02 · FOUR MOMENTS</span><span>11 / 18</span></div>
+        <div style="padding-top:5%;">
+          <div class="kicker" data-anim style="--d:0">ONE HALL, FOUR MOMENTS</div>
+          <h2 class="title-md" data-anim style="--d:1">一个宽厅，<span class="num">4</span> 种生活</h2>
+          <div class="cards" style="height:58%;grid-template-columns:repeat(4,1fr)">
+            <div class="variant-card" data-anim style="--d:2"><div class="thumb"><img src="images/family-living-pink.jpg" alt="亲子陪伴" /></div><div><h3>亲子陪伴</h3><p>孩子活动不再被局限在房间里。</p></div></div>
+            <div class="variant-card" data-anim style="--d:3"><div class="thumb"><img src="images/dining-room-a.jpg" alt="会客社交" /></div><div><h3>会客社交</h3><p>完整客厅尺度容纳更多交流。</p></div></div>
+            <div class="variant-card" data-anim style="--d:4"><div class="thumb"><img src="images/living-room-a-wide.jpg" alt="家庭影院" /></div><div><h3>家庭影院</h3><p>横向空间更适合观影与音响。</p></div></div>
+            <div class="variant-card" data-anim style="--d:5"><div class="thumb"><img src="images/bedroom-window.jpg" alt="开放书房" /></div><div><h3>开放书房</h3><p>阅读、办公、陪伴可同时发生。</p></div></div>
+          </div>
+        </div>
+        <div class="soft-nav"><button class="pill" data-goto="15">查看全景 / 模型</button><button class="pill" data-goto="2">返回总览</button><button class="pill" data-goto="11">下一个方案</button></div>
+        <div class="footer"><span>生活场景 · Social Living</span><span>宽厅社交版</span></div>
+      </article>
+
+      <article class="slide dark" data-title="成长弹性">
+        <div class="chrome"><span>SCENE 03 · FLEXIBLE GROWTH</span><span>12 / 18</span></div>
+        <div class="grid-two">
+          <div>
+            <div class="kicker" data-anim style="--d:0">GROWTH FLEXIBILITY</div>
+            <h2 class="title-lg" data-anim style="--d:1">成长弹性版</h2>
+            <p class="subtitle" data-anim style="--d:2">不急着定义空间，把选择留给未来。今天是书房，明天是儿童房，再后来也可以是兴趣房。</p>
+          </div>
+          <div class="collage" data-anim style="--d:2">
+            <div class="image-frame big"><img src="images/kids-room-a.jpg" alt="儿童房" /></div>
+            <div class="image-frame"><img src="images/bedroom-window.jpg" alt="窗边空间" /></div>
+            <div class="image-frame"><img src="images/entry-console.jpg" alt="仪式玄关" /></div>
+          </div>
+        </div>
+        <div class="footer"><span>适合新婚 / 一孩 / 准二孩 / 工作方式变化</span><span>03</span></div>
+      </article>
+
+      <article class="slide" data-title="弹性平面">
+        <div class="chrome"><span>SCENE 03 · PLAN STRATEGY</span><span>13 / 18</span></div>
+        <div class="grid-two reverse">
+          <div>
+            <div class="kicker" data-anim style="--d:0">FUTURE IS AN OPTION</div>
+            <h2 class="title-md" data-anim style="--d:1">让空间先保持弹性</h2>
+            <p class="subtitle" data-anim style="--d:2">在完整居住功能之上，预留一个可随家庭阶段变化的房间。真正好的户型，不只解决现在，也照顾未来。</p>
+            <div class="feature-list">
+              <div class="feature" data-anim style="--d:3"><div class="idx">01</div><div><h3>弹性房间</h3><p>可在书房、儿童房、客房、兴趣房之间切换。</p></div></div>
+              <div class="feature" data-anim style="--d:4"><div class="idx">02</div><div><h3>轻改造策略</h3><p>通过软装、柜体和移门降低未来二次改造成本。</p></div></div>
+            </div>
+          </div>
+          <div class="plan-frame image-frame r-16x10" data-anim style="--d:2">
+            <img src="images/floorplan-143-a.jpg" alt="成长弹性版平面策略" />
+            <div class="pin" style="right:7%;bottom:12%"><b>弹性空间</b>不同阶段重新定义</div>
+            <div class="pin" style="left:8%;top:12%"><b>主卧系统</b>稳定承载主人生活</div>
+          </div>
+        </div>
+        <div class="footer"><span>平面策略 · 可变与轻改造</span><span>成长弹性版</span></div>
+      </article>
+
+      <article class="slide photo" data-title="弹性效果">
+        <img class="bg-img" src="images/kids-room-pink.jpg" alt="成长弹性房间效果" />
+        <div class="chrome"><span>SCENE 03 · RENDER</span><span>14 / 18</span></div>
+        <div class="caption-block" data-anim style="--d:1">
+          <h2>空间，跟着家庭一起生长</h2>
+          <p>它可以先是独立书房，也可以随着孩子出生变成儿童房；当家庭进入新的阶段，又能转化为兴趣、健身或陪伴空间。</p>
+        </div>
+        <div class="footer"><span>核心效果 · Flexible Room</span><span>成长弹性版</span></div>
+      </article>
+
+      <article class="slide" data-title="成长阶段">
+        <div class="chrome"><span>SCENE 03 · LIFE CYCLE</span><span>15 / 18</span></div>
+        <div style="padding-top:5%;">
+          <div class="kicker" data-anim style="--d:0">ONE ROOM, THREE TIMES</div>
+          <h2 class="title-md" data-anim style="--d:1">同一个房间的 <span class="num">3</span> 次变化</h2>
+          <div class="stage-list">
+            <div class="life-stage" data-anim style="--d:2"><div class="n">01</div><div><h3>二人生活</h3><p>作为书房、阅读室或轻办公空间，保持生活松弛感。</p></div></div>
+            <div class="life-stage" data-anim style="--d:3"><div class="n">02</div><div><h3>孩子成长</h3><p>转化为儿童房或亲子学习区，靠近公共区，方便陪伴。</p></div></div>
+            <div class="life-stage" data-anim style="--d:4"><div class="n">03</div><div><h3>家庭成熟</h3><p>成为兴趣房、客房或收纳加强区，继续适配新的生活方式。</p></div></div>
+          </div>
+        </div>
+        <div class="soft-nav"><button class="pill" data-goto="15">查看全景 / 模型</button><button class="pill" data-goto="2">返回总览</button><button class="pill" data-goto="16">方案对比</button></div>
+        <div class="footer"><span>成长阶段 · Life Cycle</span><span>成长弹性版</span></div>
+      </article>
+
+      <article class="slide dark" data-title="全景模型">
+        <div class="chrome"><span>EXPERIENCE · PANORAMA / MODEL</span><span>16 / 18</span></div>
+        <div style="height:100%;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;">
+          <div>
+            <div class="kicker" data-anim style="--d:0">ENTER THE HOME</div>
+            <h2 class="title-lg" data-anim style="--d:1">进入这个家</h2>
+            <p class="subtitle" data-anim style="--d:2">从平面方案，走进真实尺度。全景与模型链接可帮助客户进一步感受空间尺度、动线关系与场景氛围。</p>
+          </div>
+          <div style="display:grid;gap:1rem;">
+            <button class="pill" data-anim style="--d:3;padding:1.2rem 1.4rem;font-size:clamp(16px,1.4vw,24px)">查看全景空间</button>
+            <button class="pill" data-anim style="--d:4;padding:1.2rem 1.4rem;font-size:clamp(16px,1.4vw,24px)">查看模型展示</button>
+            <button class="pill" data-goto="2" data-anim style="--d:5;padding:1.2rem 1.4rem;font-size:clamp(16px,1.4vw,24px)">返回方案总览</button>
+          </div>
+        </div>
+        <div class="footer"><span>外部链接后续接入 · iframe or new tab</span><span>Experience</span></div>
+      </article>
+
+      <article class="slide" data-title="方案对比">
+        <div class="chrome"><span>SUMMARY · COMPARE</span><span>17 / 18</span></div>
+        <div style="padding-top:5%;">
+          <div class="kicker" data-anim style="--d:0">NOT STYLES, BUT FAMILY STRUCTURES</div>
+          <h2 class="title-md" data-anim style="--d:1">三种选择，不是三种装修风格</h2>
+          <p class="subtitle" data-anim style="--d:2">它们对应的是三种家庭组织方式。</p>
+          <div class="compare">
+            <article data-anim style="--d:3"><div><h3>四房秩序版</h3><div class="keywords">完整 / 边界 / 稳定</div></div><p>适合多成员长期居住。核心价值是每个人都有独立空间。</p></article>
+            <article data-anim style="--d:4"><div><h3>宽厅社交版</h3><div class="keywords">开放 / 陪伴 / 会客</div></div><p>适合年轻改善与社交型家庭。核心价值是公共生活尺度最大化。</p></article>
+            <article data-anim style="--d:5"><div><h3>成长弹性版</h3><div class="keywords">预留 / 变化 / 轻改造</div></div><p>适合家庭阶段尚未定型的客户。核心价值是把未来选择权留在家里。</p></article>
+          </div>
+        </div>
+        <div class="footer"><span>方案对比 · Closing Argument</span><span>17 / 18</span></div>
+      </article>
+
+      <article class="slide photo" data-title="收束">
+        <img class="bg-img" src="images/entry-console.jpg" alt="玄关仪式感效果图" />
+        <div class="chrome"><span>THE END · CO-CREATED LIVING</span><span>18 / 18</span></div>
+        <div style="height:100%;display:flex;flex-direction:column;justify-content:center;max-width:54%;">
+          <div class="kicker" data-anim style="--d:0">FROM POSSIBILITY TO HOME</div>
+          <h2 class="title-lg" data-anim style="--d:1">从一套户型，到不同家庭的生活答案</h2>
+          <p class="subtitle" data-anim style="--d:2">户型提供结构，生活决定答案。博洛尼以全案整装与高端定制能力，将空间可能转译为可感知、可选择、可落地的生活方案。</p>
+          <div data-anim style="--d:3;margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+            <button class="pill" data-goto="0">返回封面</button>
+            <button class="pill" data-goto="2">重新选择方案</button>
+          </div>
+        </div>
+        <div class="footer"><span>招商蛇口 · 苏州道一号</span><span>Boloni 苏州全案整装 · 空间方案共创</span></div>
+      </article>
+
+      <nav class="bottom-nav" aria-label="页面导航" id="pageNav"></nav>
+      <div class="side-actions" aria-label="翻页控制">
+        <button id="prevBtn" aria-label="上一页">‹</button>
+        <button id="nextBtn" aria-label="下一页">›</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const nav = document.getElementById('pageNav');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+
+    slides.forEach((slide, index) => {
+      const btn = document.createElement('button');
+      btn.textContent = String(index + 1).padStart(2, '0');
+      btn.title = slide.dataset.title || `第 ${index + 1} 页`;
+      btn.addEventListener('click', () => go(index));
+      nav.appendChild(btn);
+    });
+
+    const navBtns = [...nav.querySelectorAll('button')];
+
+    function go(index) {
+      const next = Math.max(0, Math.min(slides.length - 1, index));
+      const direction = next > current ? 1 : -1;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === next);
+        slide.classList.toggle('prev', i < next || (direction < 0 && i === current));
+      });
+      navBtns.forEach((btn, i) => btn.classList.toggle('active', i === next));
+      current = next;
+    }
+
+    function step(delta) {
+      go(current + delta);
+    }
+
+    document.addEventListener('click', event => {
+      const target = event.target.closest('[data-goto]');
+      if (!target) return;
+      const index = Number(target.dataset.goto);
+      if (Number.isFinite(index)) go(index);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') step(1);
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') step(-1);
+      if (event.key === 'Home') go(0);
+      if (event.key === 'End') go(slides.length - 1);
+    });
+
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
+    go(0);
+  </script>
+</body>
+</html>
